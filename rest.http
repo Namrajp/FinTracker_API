@@ -24,3 +24,7 @@ Content-Type: application/json
     "email": "ash@ash.com",
     "password": "22222"
 }
+### User Profile
+
+GET http://localhost:8000/api/v1/users
+Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImFzaEBhc2guY29tIiwiaWF0IjoxNzk3ODE0NzUyLCJleHAiOjE3OTc4MTQ4NzJ9.-P04J9WffyOsc2sM__V8uQIS3u3ynW89B2dIFeN9XGY

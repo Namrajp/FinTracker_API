@@ -3,8 +3,9 @@ import { insertUser, getUserByEmail } from "../models/user/UserModel.js";
 
 import { hashPassword, comparePassword } from "../util/bcryptjs.js";
 import { singJWT } from "../util/jwt.js";
-
 const router = express.Router();
+import { auth } from "../middlewares/authMiddleware.js"
+
 
 router.post("/", async (req, res, next) => {
   try {
@@ -63,7 +64,7 @@ router.post("/login", async (req, res, next) => {
           user.password = undefined; // password String becomes invalid, donot show on browser console.
           res.json({
             status: 200,
-            message: "Todo login",
+            message: "User is Logged in.",
             user,
             accessJWT,
           });
@@ -82,4 +83,21 @@ router.post("/login", async (req, res, next) => {
     });
   }
 });
+
+// User profile from the accessJWT 
+router.get("/", auth, (req, res, next) => {
+  try {
+
+    const user = req.userInfo;
+    res.json({
+      status: "success", 
+      message: "User profile is here.",
+      user
+    })
+  } catch (error) {
+     res.status(500).json({
+      error: error.message,
+    });
+  }
+})
 export default router;

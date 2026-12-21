@@ -28,11 +28,11 @@ Dependencies
 
 npm library packages and Installs - Product Dependencies:
 
-npm install express
+`npm install express
 npm install mongoose
 npm install cors
 npm install bcryptjs
-npm install jsonwebtoken
+npm install jsonwebtoken`
 
 ## Dev Dependencies:
 
@@ -87,9 +87,21 @@ axios-Helpers.js
 .gitignore
 
 # Usage
+- The MONGO Database must be running whether local or cloud.
+`sudo systemctl start mongod
+sudo systemctl status mongod`
+- The .env file or node command on package.json should provide URL of the Database 
+to Connect
+
+- The Backend server api must be running 
+`npm run dev`
+- The Frontend Client server  must be running 
+`npm run dev
+`
+`sudo systemctl start mongod
 
 npm run dev
-node server.js
+node server.js`
 
 # API Endpoints
 
@@ -159,7 +171,10 @@ Jwt token sent to client is stored there, on subsequent login the jwt is
 sent to Server, which server verifies to know if client jwt is not expired
 or authentication can happen or not.
 
-## Start mongod from host
-
-sudo systemctl start mongod
-sudo systemctl status mongod
+## Authorization
+Pass the jwt token as authorization header from Rest Client to the API  GET endpoint, from there
+then, get user info  and send it back to Client
+middlewares
+|` authMiddlewares.js`
+`jwt.js = verifyToken()
+routers -- userRouter.js` // user profile
