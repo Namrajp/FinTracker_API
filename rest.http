@@ -23,6 +23,7 @@ Content-Type: application/json
     "email": "ash@ash.com",
     "password": "22222"
 }
+
 ### User Profile
 
 GET http://localhost:8000/api/v1/users
@@ -33,6 +34,8 @@ Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImFzaEBhc2guY29t
 ### Post new transactions
 POST http://localhost:8000/api/v1/transactions
 Content-Type:  application/json
+Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImFzaEBhc2guY29tIiwiaWF0IjoxNzk3OTM0MDE5LCJleHAiOjE3OTc5Mzc2MTl9.Jb55XVdOSx8ueZpsW5dxb77HLNsr0FiNpu6gI3LQCz0
+
 {
     "type": "Income",
     "title": "Salary",

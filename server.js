@@ -8,6 +8,8 @@ const PORT = process.env.PORT || 8000;
 
 // Connect DB
 import { conMongoDB } from "./config/mongodbConfig.js";
+import { auth } from "./middlewares/authMiddleware.js";
+
 conMongoDB();
 
 // Middlewares
@@ -17,7 +19,7 @@ app.use(express.urlencoded({ extended: true }));
 
 // API endpoints
 app.use("/api/v1/users", userRouter);
-app.use("/api/v1/transactions", transactionRouter);
+app.use("/api/v1/transactions", auth, transactionRouter);
 
 app.get("/", (req, res) => {
   res.json({

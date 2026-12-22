@@ -2,7 +2,7 @@ import jwt from "jsonwebtoken";
 
 export const singJWT = (obj) => {
   const token = jwt.sign(obj, process.env.JWT_SECRET, {
-    expiresIn: "2m",
+    expiresIn: "60m",
   });
 
   // store in the database
