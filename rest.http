@@ -14,7 +14,6 @@ Content-Type: application/json
     "email": "is@com.com",
     "password": "asas"
 }
-### Transactions
 
 ### Login user
 POST http://localhost:8000/api/v1/users/login
@@ -28,3 +27,15 @@ Content-Type: application/json
 
 GET http://localhost:8000/api/v1/users
 Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImFzaEBhc2guY29tIiwiaWF0IjoxNzk3ODE0NzUyLCJleHAiOjE3OTc4MTQ4NzJ9.-P04J9WffyOsc2sM__V8uQIS3u3ynW89B2dIFeN9XGY
+
+### Transactions: all private routers
+
+### Post new transactions
+POST http://localhost:8000/api/v1/transactions
+Content-Type:  application/json
+{
+    "type": "Income",
+    "title": "Salary",
+    "amount": "80",
+    "tdate": "22-12-2026"
+}
