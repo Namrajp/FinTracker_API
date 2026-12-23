@@ -1,11 +1,13 @@
 import express from "express";
+const router = express.Router();
+
 import { insertUser, getUserByEmail } from "../models/user/UserModel.js";
 
 import { hashPassword, comparePassword } from "../util/bcryptjs.js";
 import { singJWT } from "../util/jwt.js";
-const router = express.Router();
 import { auth } from "../middlewares/authMiddleware.js"
 
+// sing up user
 
 router.post("/", async (req, res, next) => {
   try {

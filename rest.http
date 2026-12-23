@@ -34,11 +34,11 @@ Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImFzaEBhc2guY29t
 ### Post new transactions
 POST http://localhost:8000/api/v1/transactions
 Content-Type:  application/json
-Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImFzaEBhc2guY29tIiwiaWF0IjoxNzk3OTM0MDE5LCJleHAiOjE3OTc5Mzc2MTl9.Jb55XVdOSx8ueZpsW5dxb77HLNsr0FiNpu6gI3LQCz0
+Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImFzaEBhc2guY29tIiwiaWF0IjoxNzk3OTg3NzEzLCJleHAiOjE3OTc5OTEzMTN9.6pBlrtSeVQuhE2M3XPDDGVs5Hvn9oL089MyA--lPGoA
 
 {
     "type": "Income",
     "title": "Salary",
     "amount": "80",
-    "tdate": "22-12-2026"
+    "tDate": "2026-12-22",
 }
