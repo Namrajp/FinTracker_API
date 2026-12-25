@@ -89,6 +89,11 @@ router.post("/login", async (req, res, next) => {
 // User profile from the accessJWT 
 router.get("/", auth, (req, res, next) => {
   try {
+    /// 1. receive the token or jwt
+///2. create auth middleware
+// validate if the token is valid
+// get user email from the token
+// get user email
 
     const user = req.userInfo;
     res.json({

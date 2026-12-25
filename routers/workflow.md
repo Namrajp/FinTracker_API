@@ -1,4 +1,15 @@
+# Developer Workflow
+
+This document explains step by step guide for developer to develop a solution or a feature.
+
 # Features
+
+
+## Logout
+
+1. On Logout click, delete `accessJWT` TOKEN from the `localStorage`
+2. Reset user object from the state
+2. Redirect user to login page
 
 ## Auto-Login
 

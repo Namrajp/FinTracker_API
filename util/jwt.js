@@ -14,6 +14,7 @@ export const verifyJWT = (token) => {
   try {
     return jwt.verify(token, process.env.JWT_SECRET);
   } catch (error) {
-    console.log(error)
+    return error.message;
+    // console.log(error)
   }
 };

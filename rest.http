@@ -27,18 +27,18 @@ Content-Type: application/json
 ### User Profile
 
 GET http://localhost:8000/api/v1/users
-Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImFzaEBhc2guY29tIiwiaWF0IjoxNzk3ODE0NzUyLCJleHAiOjE3OTc4MTQ4NzJ9.-P04J9WffyOsc2sM__V8uQIS3u3ynW89B2dIFeN9XGY
+Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImFzaEBhc2guY29tIiwiaWF0IjoxNzk4MDY5NzQ2LCJleHAiOjE3OTgwNzMzNDZ9.tc3mfmzxvAgJ_zte-MvILQOzCWUq_tyS3mWsC2N9XHU
 
 ### Transactions: all private routers
 
 ### Post new transactions
 POST http://localhost:8000/api/v1/transactions
 Content-Type:  application/json
-Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImFzaEBhc2guY29tIiwiaWF0IjoxNzk3OTg3NzEzLCJleHAiOjE3OTc5OTEzMTN9.6pBlrtSeVQuhE2M3XPDDGVs5Hvn9oL089MyA--lPGoA
+Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImFzaEBhc2guY29tIiwiaWF0IjoxNzk4MTg1ODEzLCJleHAiOjE3OTgxODk0MTN9.ud7vy9_onNowOHSBxxk9DQ44eCcztYuOO4uj_cZnv48
 
 {
-    "type": "Income",
-    "title": "Salary",
-    "amount": "80",
-    "tDate": "2026-12-22",
+    "type": "Expenses",
+    "title": "Furniture",
+    "amount": "300",
+    "tDate": "2026-12-22"
 }

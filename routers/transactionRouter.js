@@ -1,9 +1,10 @@
 import express from 'express';
 import { insertTransaction } from '../models/transaction/TransactionModel.js';
 const router = express.Router();
+import { auth } from "../middlewares/authMiddleware.js"
 
 // insert transaction controller
- router.post("/", async (req, res, next) => {
+ router.post("/", auth, async (req, res, next) => {
     try {
         // console.log(req.body);
         const {_id} = req.userInfo;
@@ -11,11 +12,18 @@ const router = express.Router();
         req.body.userId = _id; /// creating a new property inside body, assciation between user and transactions
         // console.log(req.body);
         const result = await insertTransaction(req.body);
+
+        const { type, title, amount, tDate } = result;
+            console.log(type, title, amount, tDate);
+
         result?._id ?
-        res.json({
-            status: "success",
-            message: "New transaction added successfully"
-        })
+        (
+
+            res.json({
+                status: "success",
+                message: "New transaction added successfully"
+            })
+        )
         :
         res.json( {
             status: 'error',
