@@ -1,5 +1,5 @@
 import express from 'express';
-import { insertTransaction } from '../models/transaction/TransactionModel.js';
+import { getTransactions, insertTransaction } from '../models/transaction/TransactionModel.js';
 const router = express.Router();
 import { auth } from "../middlewares/authMiddleware.js"
 
@@ -31,9 +31,33 @@ import { auth } from "../middlewares/authMiddleware.js"
         })
     } catch (error) {
         console.log(error);
-        
+        res.json( {
+            status: 'error',
+            message: error.message
+        })
     }
 })
 
+// Return all the transactions fro a specific user
+router.get("/", async (req, res) => {
+    try {
+        // get all transaction 
+        const { _id } = req.userInfo;
+        // console.log('userid:', _id);
+        // console.log(req.userInfo);
 
+        const transactions = await getTransactions(_id) || []
+        res.json({
+            status: 'success',
+            message: "Here are the transactions", 
+            transactions
+        })
+    } catch (error) {
+        console.log(error);
+        res.json( {
+            status: 'error',
+            message: error.message
+        })
+    }
+})
 export default router;
